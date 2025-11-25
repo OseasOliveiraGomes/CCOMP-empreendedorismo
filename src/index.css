@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core colors - Dark security theme */
+    --background: 220 40% 4%;
+    --foreground: 210 40% 98%;
+
+    /* Card colors with subtle depth */
+    --card: 220 35% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 35% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Professional blue */
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Dark surface */
+    --secondary: 220 30% 10%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted elements */
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - Tech blue */
+    --accent: 200 100% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Alert red */
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 220 20% 18%;
+    --input: 220 25% 12%;
+    --ring: 211 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 220 40% 3%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 211 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 8%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 220 20% 12%;
+    --sidebar-ring: 211 100% 50%;
+
+    /* Alert levels */
+    --alert-critical: 0 84% 50%;
+    --alert-warning: 38 92% 50%;
+    --alert-normal: 142 76% 36%;
+    --alert-info: 199 89% 48%;
+
+    /* Status indicators */
+    --status-online: 142 76% 36%;
+    --status-offline: 0 0% 40%;
+    --status-recording: 0 84% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(211 100% 50%), hsl(199 89% 48%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 40% 4%), hsl(220 35% 7%));
+    --gradient-alert: linear-gradient(135deg, hsl(0 84% 50%), hsl(0 84% 40%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 30%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 20px hsl(211 100% 50% / 0.3);
+    --shadow-alert: 0 0 30px hsl(0 84% 50% / 0.5);
+    --shadow-card: 0 4px 20px hsl(220 40% 2% / 0.5);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --pulse-alert: pulse-alert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .dark {
+    /* Dark mode is default for security systems */
+    --background: 220 40% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 35% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 35% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 30% 10%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 200 100% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 18%;
+    --input: 220 25% 12%;
+    --ring: 211 100% 50%;
+    
+    --sidebar-background: 220 40% 3%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 211 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 8%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 220 20% 12%;
+    --sidebar-ring: 211 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-alert {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes radar-sweep {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-pulse-alert {
+    animation: pulse-alert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-radar {
+    animation: radar-sweep 4s linear infinite;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-card/50 border border-border/50;
+  }
+
+  .alert-glow-critical {
+    box-shadow: var(--shadow-alert);
+  }
+
+  .card-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
